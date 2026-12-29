@@ -157,6 +157,14 @@ class Candidate(ModelSQL, ModelView):
     def search_company(cls, name, clause):
         return [('vacancy.%s' % name,) + tuple(clause[1:])]
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.party:
+            parts.append(self.party.rec_name)
+        if self.application_date is not None:
+            parts.append(str(self.application_date))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
 
 class EmployeeCardType(ModelSQL, ModelView):
     'Employee Card Type'
@@ -173,6 +181,18 @@ class ResumeCard(ModelSQL, ModelView):
     issue_date = fields.Date('Issue Date')
     expiry_date = fields.Date('Expiry Date')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.card:
+            parts.append(self.card.rec_name)
+        if self.issue_date is not None:
+            parts.append(str(self.issue_date))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        return [('card.rec_name', *clause[1:])]
+
 
 class EmployeeSkillType(ModelSQL, ModelView):
     'Employee Skill Type'
@@ -187,6 +207,22 @@ class ResumeSkill(ModelSQL, ModelView):
     skill = fields.Many2One('employee.skill.type', 'Skill', required=True)
     years = fields.Integer('Years of experience')
     notes = fields.Text('Notes')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.resume:
+            parts.append(self.resume.rec_name)
+        if self.skill:
+            parts.append(self.skill.rec_name)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('resume.rec_name', *clause[1:]),
+            ('skill.rec_name', *clause[1:]),
+            ]
 
 
 class ResumeLanguage(ModelSQL, ModelView):
@@ -208,6 +244,16 @@ class ResumeLanguage(ModelSQL, ModelView):
             ], 'Skill')
     notes = fields.Text('Notes')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.fluency:
+            field = type(self).fluency
+            parts.append(field.translated().__get__(self, type(self)))
+        if self.skill:
+            field = type(self).skill
+            parts.append(field.translated().__get__(self, type(self)))
+        return ' — '.join(parts) or super().get_rec_name(name)
+
 
 class EmployeeEducationLevel(ModelSQL, ModelView):
     'Employee Education Level'
@@ -227,6 +273,22 @@ class ResumeEducation(ModelSQL, ModelView):
     end_year = fields.Integer('End Year')
     description = fields.Text('Description')
 
+    def get_rec_name(self, name):
+        parts = []
+        if self.field:
+            parts.append(self.field)
+        if self.degree:
+            parts.append(self.degree)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('field', *clause[1:]),
+            ('degree', *clause[1:]),
+            ]
+
 
 class ResumePosition(ModelSQL, ModelView):
     'Resume Position'
@@ -238,3 +300,19 @@ class ResumePosition(ModelSQL, ModelView):
     start = fields.Date('Start')
     end = fields.Date('End')
     location = fields.Char('Location')
+
+    def get_rec_name(self, name):
+        parts = []
+        if self.title:
+            parts.append(self.title)
+        if self.location:
+            parts.append(self.location)
+        return ' — '.join(parts) or super().get_rec_name(name)
+
+    @classmethod
+    def search_rec_name(cls, name, clause):
+        operator = 'AND' if clause[1].startswith(('!', 'not ')) else 'OR'
+        return [operator,
+            ('title', *clause[1:]),
+            ('location', *clause[1:]),
+            ]
