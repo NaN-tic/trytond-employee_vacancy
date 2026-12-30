@@ -551,3 +551,71 @@ msgstr "General"
 msgctxt "view:employee.resume:"
 msgid "Personal"
 msgstr "Personal"
+
+msgctxt "field:employee.candidate.phase,final:"
+msgid "Final"
+msgstr "Final"
+
+msgctxt "help:employee.candidate.phase,final:"
+msgid ""
+"A final phase, indicates that the candidature phase is not expected to be "
+"updated any more. Ie. \"Rejected\", \"Contracted\", etc."
+msgstr ""
+"Una fase final indica que ya no se prevén más cambios de fase en la "
+"candidatura. Por ejemplo, «Rechazada» o «Contratada»."
+
+msgctxt "model:employee.candidate,string:"
+msgid "Employee Candidate"
+msgstr "Candidato"
+
+msgctxt "model:employee.candidate.application_method,string:"
+msgid "Employee Candidate Application Method"
+msgstr "Método de solicitud de candidato"
+
+msgctxt "model:employee.candidate.phase,string:"
+msgid "Employee Candidate Phase"
+msgstr "Fase de candidato"
+
+msgctxt "model:employee.card.type,string:"
+msgid "Employee Card Type"
+msgstr "Tipo de tarjeta de empleado"
+
+msgctxt "model:employee.education.level,string:"
+msgid "Employee Education Level"
+msgstr "Nivel de educación del empleado"
+
+msgctxt "model:employee.resume,string:"
+msgid "Employee Resume"
+msgstr "Currículum"
+
+msgctxt "model:employee.resume.card,string:"
+msgid "Employee Resume Card"
+msgstr "Carné de currículum"
+
+msgctxt "model:employee.resume.education,string:"
+msgid "Employee Resume Education"
+msgstr "Educación de currículum"
+
+msgctxt "model:employee.resume.language,string:"
+msgid "Employee Resume Language"
+msgstr "Idioma de currículum"
+
+msgctxt "model:employee.resume.position,string:"
+msgid "Employee Resume Position"
+msgstr "Posición de currículum"
+
+msgctxt "model:employee.resume.skill,string:"
+msgid "Employee Resume Skill"
+msgstr "Habilidad de currículum"
+
+msgctxt "model:employee.skill.type,string:"
+msgid "Employee Skill Type"
+msgstr "Tipo de habilidad de empleado"
+
+msgctxt "model:employee.vacancy,string:"
+msgid "Employee Vacancy"
+msgstr "Vacante"
+
+msgctxt "model:employee.vacancy.url,string:"
+msgid "Employee Vacancy Url"
+msgstr "URL de la vacante"
